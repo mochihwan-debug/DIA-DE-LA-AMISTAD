@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Día de la Amistad 🌼💛</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom, #fff2cc, #fff9e6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      color: #e68a00;
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px #fff;
+    }
+    input {
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 2px solid #e68a00;
+      width: 350px;
+      text-align: center;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #e68a00;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ffb84d;
+    }
+    #resultado {
+      margin-top: 25px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #004d00;
+      padding: 15px 25px;
+      border-radius: 15px;
+      background: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌼 Día de la Amistad 💛</h1>
+  <input type="text" id="entrada" placeholder="Ingresa tu nombre completo">
+  <button onclick="buscar()">Ver a quién saludas 🎊</button>
+  <div id="resultado"></div>
+
+  <script>
+    const nombres = {
+      "arce calcina marcia estefani": "aspi aspi ana rosa",
+      "aspi aspi ana rosa": "gallardo huacara fanny pilar",
+      "arguedas condori wendy fabiola": "gutierrez tancara jhojan jhoel",
+      "aruquipa aillohuanca marisol": "blanco quispe lizeth",
+      "blanco quispe lizeth": "quispe saravia fernando benjamin",
+      "blanco tintaya monica": "chirino quinteros mariluz",
+      "calla caiza nelson": "quisbert julio cesar",
+      "calle gonzalo adrian": "tumiri chambi benjamin cesar",
+      "chirino quinteros mariluz": "cori quispe gladys",
+      "cori quispe gladys": "quispe quispe ronald",
+      "flores coria angela grisel": "calla caiza nelson",
+      "gallardo huacara fanny pilar": "juchani mamani luz marlene",
+      "gutierrez tancara jhojan jhoel": "yujra calderon andrea aranza",
+      "juchani mamani luz marlene": "mendoza aliaga anahy daniela",
+      "lluque jallaza guido": "mamani chambilla ronald",
+      "maldonado quispe maria jose": "arguedas condori wendy fabiola",
+      "mamani chambilla ronald": "maldonado quispe maria jose",
+      "mamani mamani omar": "mamani villalobos belinda",
+      "mamani villalobos belinda": "ticonipa toro yoel idemar",
+      "mendoza aliaga anahy daniela": "flores coria angela grisel",
+      "osco lopez vladimir marcos": "soria tapia brissa celeste",
+      "patty mamani obed marco": "usnayo mamani dania",
+      "quisbert julio cesar": "mamani mamani omar",
+      "quispe quispe ronald": "osco lopez vladimir marcos",
+      "quispe saravia fernando benjamin": "lluque jallaza guido",
+      "ramirez martinez jhoel fernando": "aruquipa aillohuanca marisol",
+      "soria tapia brissa celeste": "patty mamani obed marco",
+      "ticonipa toro yoel idemar": "zapana mamani rosmery",
+      "tumiri chambi benjamin cesar": "arce calcina marcia estefani",
+      "usnayo mamani dania": "calle gonzalo adrian",
+      "yujra calderon andrea aranza": "blanco tintaya monica",
+      "zapana mamani rosmery": "ramirez martinez jhoel fernando"
+    };
+
+    function buscar() {
+      const entrada = document.getElementById("entrada").value.toLowerCase().trim();
+      const resultado = document.getElementById("resultado");
+
+      if (nombres[entrada]) {
+        resultado.textContent = "🎊 Tu amistad es para: " + nombres[entrada].toUpperCase();
+        resultado.style.display = "block";
+      } else {
+        resultado.textContent = "⚠️ Nombre no encontrado. Escríbelo tal como está en la lista.";
+        resultado.style.display = "block";
+      }
+    }
+
+    document.getElementById("entrada").addEventListener("keypress", function(event) {
+      if (event.key === "Enter") {
+        buscar();
+      }
+    });
+  </script>
+</body>
+</html>
